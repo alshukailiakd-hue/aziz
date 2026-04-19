@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة الدعم النفسي الذكي</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    :root {
+      --primary-pink: #d46a92;
+      --soft-pink: #ffe4ec;
+      --bg-gradient: linear-gradient(to right, #ffe4ec, #fff0f5);
+      --card-bg: #ffffff;
+      --text-dark: #4a4a4a;
+      --hover-pink: #a63d63;
+    }
+
+    body {
+      font-family: 'Tahoma', 'Arial', sans-serif;س
+      background: var(--bg-gradient);
+      margin: 0;
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* --- صفحة البداية --- */
+    #startPage {
+      text-align: center;
+      padding-top: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #startPage h1 {
+      color: var(--primary-pink);
+      margin-bottom: 20px;
+    }
+
+    #startPage .input-group {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(212, 106, 146, 0.2);
+    }
+
+    #startPage input {
+      padding: 12px;
+      border: 2px solid var(--soft-pink);
+      border-radius: 8px;
+      width: 280px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    #startPage input:focus {
+      border-color: var(--primary-pink);
+    }
+
+    #startPage button {
+      background-color: var(--primary-pink);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    #startPage button:hover {
+      background-color: var(--hover-pink);
+    }
+
+    /* --- الواجهة الرئيسية --- */
+    #mainInterface {
+      display: none;
+    }
+
+    header {
+      background-color: var(--primary-pink);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      background: #f8c6d8;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav button {
+      background: var(--primary-pink);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: var(--hover-pink);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    section.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    /* --- نمط الدردشة --- */
+    #messages {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #f0f0f0;
+      padding: 15px;
+      background: #fafafa;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-user { align-self: flex-end; background: var(--soft-pink); padding: 8px 15px; border-radius: 15px 15px 0 15px; color: #a63d63; }
+    .msg-bot { align-self: flex-start; background: #eee; padding: 8px 15px; border-radius: 15px 15px 15px 0; }
+
+    #userInput {
+      width: 100%;
+      height: 70px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      resize: none;
+      outline: none;
+    }
+
+    /* --- نمط التمارين --- */
+    .exercise-btn {
+      background: #fff;
+      border: 2px solid var(--primary-pink);
+      color: var(--primary-pink);
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .exercise-btn:hover {
+      background: var(--primary-pink);
+      color: white;
+    }
+
+    #timer {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--hover-pink);
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    #recommendations {
+      background: #fff0f5;
+      padding: 15px;
+      border-right: 5px solid var(--primary-pink);
+      border-radius: 8px;
+      display: none;
+    }
+
+    .motivational { text-align: center; margin-top: 30px; font-weight: bold; color: var(--hover-pink); }
+    .motivational img { width: 80px; display: block; margin: 10px auto; }
+
+  </style>
+</head>
+<body>
+
+  <div id="startPage">
+    <div class="input-group">
+      <h1>🌸 منصة الدعم النفسي</h1>
+      <p>أهلاً بك في مساحتك الآمنة. ما اسمك؟</p>
+      <input type="text" id="username" placeholder="اكتب اسمك هنا...">
+      <br>
+      <button onclick="goToDashboard()">ابدأ الرحلة</button>
+    </div>
+  </div>
+
+  <div id="mainInterface">
+    <header>
+      <h1 id="welcomeMsg">🌸 أهلاً بك</h1>
+      <p>نحن هنا لنهتم بك</p>
+    </header>
+
+    <nav>
+      <button onclick="showSection('chat')"><i class="fas fa-comment-dots"></i> المحادثة</button>
+      <button onclick="showSection('exercises')"><i class="fas fa-spa"></i> التمارين</button>
+      <button onclick="showSection('dashboard')"><i class="fas fa-chart-bar"></i> لوحة التحكم</button>
+    </nav>
+
+    <section id="chat" class="active">
+      <div class="card">
+        <h2>مساعدك الذكي</h2>
+        <div id="messages">
+          <div class="msg-bot">مرحباً! أنا رفيقك الذكي، كيف تشعر اليوم؟</div>
+        </div>
+        <textarea id="userInput" placeholder="تحدث معي عما يقلقك..."></textarea>
+        <button onclick="sendMessage()" style="background:var(--primary-pink); color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; margin-top:10px;">إرسال</button>
+      </div>
+    </section>
+
+    <section id="exercises">
+      <div class="card">
+        <h2>🧘 تمارين الاسترخاء</h2>
+        <p>اختر تمريناً للبدء:</p>
+        <button class="exercise-btn" onclick="startExercise('تنفس عميق', 10)">🌬️ تنفس عميق</button>
+        <button class="exercise-btn" onclick="startExercise('تأمل', 15)">🧘 تأمل هادئ</button>
+        <button class="exercise-btn" onclick="startExercise('إدارة الوقت', 20)">⏳ تنظيم المهام</button>
+        
+        <div id="timer"></div>
+        <div id="recommendations"></div>
+      </div>
+      <div class="motivational">
+        🌟 "كل يوم هو فرصة جديدة لبداية هادئة"
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="تحفيز">
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <div class="card">
+        <h2>📊 إحصائيات مزاجك</h2>
+        <div style="margin-bottom: 20px;">
+          <label>الفترة الزمنية:</label>
+          <select id="timeRange" onchange="updateChart()" style="padding:5px; border-radius:5px;">
+            <option value="week">الأسبوع الماضي</option>
+            <option value="month">الشهر الماضي</option>
+            <option value="year">السنة الماضية</option>
+          </select>
+        </div>
+        <canvas id="moodChart" width="400" height="250"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 1. إدارة التنقل
+    function goToDashboard() {
+      const name = document.getElementById('username').value;
+      if(name.trim() !== "") {
+        document.getElementById("startPage").style.display = "none";
+        document.getElementById("mainInterface").style.display = "block";
+        document.getElementById("welcomeMsg").innerText = `🌸 أهلاً بك، ${name}`;
+        updateChart(); // تشغيل الرسم البياني فوراً
+      } else {
+        alert("لطفاً، أدخل اسمك للمتابعة");
+      }
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // 2. نظام المحادثة
+    function sendMessage() {
+      const input = document.getElementById('userInput').value;
+      const messages = document.getElementById('messages');
+      if(input.trim() === "") return;
+
+      messages.innerHTML += `<div class="msg-user">${input}</div>`;
+      
+      // محاكاة رد بسيط
+      setTimeout(() => {
+        messages.innerHTML += `<div class="msg-bot">شكراً لمشاركتي، أنا أتفهم ما تمرين به وأنا هنا لدعمك دائماً.</div>`;
+        messages.scrollTop = messages.scrollHeight;
+      }, 1000);
+
+      document.getElementById('userInput').value = "";
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // 3. نظام التمارين والعداد
+    let countdown;
+    function startExercise(type, duration) {
+      clearInterval(countdown);
+      let timeLeft = duration;
+      const timerDisplay = document.getElementById('timer');
+      const rec = document.getElementById('recommendations');
+      
+      rec.style.display = 'none';
+      timerDisplay.innerText = `⏳ المتبقي: ${timeLeft} ثانية`;
+
+      countdown = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = `⏳ المتبقي: ${timeLeft} ثانية`;
+        if(timeLeft <= 0) {
+          clearInterval(countdown);
+          timerDisplay.innerText = "✅ أحسنت! انتهى التمرين";
+          showRecommendations(type);
+        }
+      }, 1000);
+    }
+
+    function showRecommendations(type) {
+      const rec = document.getElementById('recommendations');
+      rec.style.display = 'block';
+      let tips = "";
+      if(type === "تنفس عميق") tips = "الآن بعد أن هدأت، حاول شرب كوب من الماء البارد والجلوس بهدوء لدقيقتين.";
+      if(type === "تأمل") tips = "التأمل يساعد عقلك على التحرر من الأفكار السلبية، حاول تكراره قبل النوم.";
+      if(type === "إدارة الوقت") tips = "ابدأ بكتابة أهم 3 مهام فقط اليوم، ولا تضغط على نفسك لإنجاز كل شيء.";
+      
+      rec.innerHTML = `<h3>توصيات بعد التمرين:</h3><p>${tips}</p>`;
+    }
+
+    // 4. لوحة التحكم (Chart.js)
+    let chart;
+    function updateChart() {
+      const ctx = document.getElementById('moodChart').getContext('2d');
+      const range = document.getElementById('timeRange').value;
+      let dataValues;
+
+      if(range === "week") dataValues = [2, 1, 3, 5];
+      else if(range === "month") dataValues = [8, 5, 10, 15];
+      else dataValues = [40, 30, 45, 80];
+
+      if(chart) chart.destroy();
+
+      chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['قلق', 'حزن', 'ضغط', 'إيجابي'],
+          datasets: [{
+            label: 'الحالات المكتشفة',
+            data: dataValues,
+            backgroundColor: ['#ff85a2', '#36a2eb', '#ffcd56', '#4bc0c0'],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+```
